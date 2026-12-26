@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report an Issue – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="citizen-dashboard.html">Dashboard</a></li>
+          <li><a href="report-issue.html" class="active">Report Issue</a></li>
+          <li><a href="track-complaint.html">Track Complaint</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+        <a href="admin-login.html" class="btn btn-yellow btn-sm">Admin</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-header-band">
+    <div class="container">
+      <span class="hero-eyebrow"><span class="dot"></span>Citizen Issue Reporting</span>
+      <h1>Report a Civic Issue</h1>
+      <p>
+        Help municipal teams act faster by submitting clear details, a photograph, and the exact GPS coordinates of the problem.
+      </p>
+    </div>
+  </section>
+
+  <main class="form-section">
+    <div class="container">
+      <!-- Confirmation Panel shown after submit -->
+      <div class="success-panel" id="successPanel" role="status">
+        <h2>Complaint Submitted Successfully!</h2>
+        <p>Your issue has been saved locally for Phase 2 testing. Save this unique Complaint ID to track progress:</p>
+        <div class="generated-id" id="generatedComplaintId">CP-2026-1006</div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="track-complaint.html" id="successTrackLink" class="btn btn-teal">Track This Complaint</a>
+          <a href="citizen-dashboard.html" class="btn btn-outline-navy">Go to Citizen Dashboard</a>
+        </div>
+      </div>
+
+      <div class="form-layout">
+        <!-- Main Form Card -->
+        <div class="card">
+          <h2>Issue Details</h2>
+          <p class="card-subtitle">Fields marked with <span style="color:var(--critical-text);">*</span> are required.</p>
+
+          <form id="reportForm" novalidate>
+            <!-- Issue Title -->
+            <div class="form-group">
+              <label for="issueTitle" class="form-label">Issue Title <span class="req">*</span></label>
+              <input type="text" id="issueTitle" class="form-control" placeholder="e.g. Deep pothole near Metro Station Gate 2" required />
+              <span class="form-error" id="titleErr">Please enter a brief title (at least 5 characters).</span>
+            </div>
+
+            <!-- 5 Issue Categories -->
+            <div class="form-group">
+              <label class="form-label">Issue Category <span class="req">*</span></label>
+              <div class="category-picker">
+                <div class="category-option">
+                  <input type="radio" id="catPothole" name="category" value="Pothole" checked />
+                  <label for="catPothole"><span>🚧</span><span>Pothole</span></label>
+                </div>
+                <div class="category-option">
+                  <input type="radio" id="catGarbage" name="category" value="Garbage" />
+                  <label for="catGarbage"><span>🗑️</span><span>Garbage</span></label>
+                </div>
+                <div class="category-option">
+                  <input type="radio" id="catWater" name="category" value="Water Leakage" />
+                  <label for="catWater"><span>💧</span><span>Water Leakage</span></label>
+                </div>
+                <div class="category-option">
+                  <input type="radio" id="catLight" name="category" value="Streetlight" />
+                  <label for="catLight"><span>💡</span><span>Streetlight</span></label>
+                </div>
+                <div class="category-option">
+                  <input type="radio" id="catDrain" name="category" value="Drainage" />
+                  <label for="catDrain"><span>🌊</span><span>Drainage</span></label>
+                </div>
+              </div>
+              <span class="form-error" id="catErr">Please choose an issue category.</span>
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+              <label for="issueDesc" class="form-label">Description <span class="req">*</span></label>
+              <textarea id="issueDesc" class="form-control" placeholder="Describe the problem, how severe it is, and any safety risks for citizens..." required></textarea>
+              <span class="form-error" id="descErr">Please provide at least 10 characters describing the issue.</span>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group">
+              <label class="form-label">Upload Photograph (Optional in UI Preview)</label>
+              <div class="upload-box" id="uploadBox">
+                <input type="file" id="issueImage" accept="image/*" />
+                <p style="font-weight:700;color:var(--navy-900);margin-bottom:0.25rem;">Click to upload photo evidence</p>
+                <span class="text-muted" style="font-size:0.82rem;">JPG, PNG, or WEBP • Max 5 MB</span>
+              </div>
+              <div class="upload-preview" id="uploadPreview">
+                <img id="previewImg" src="" alt="Selected civic issue preview" />
+                <div class="upload-meta">
+                  <strong id="previewName">photo.jpg</strong>
+                  <p class="text-muted" style="font-size:0.78rem;">Ready for submission</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-navy" id="removeImgBtn">Remove</button>
+              </div>
+            </div>
+
+            <!-- Address + GPS Location -->
+            <div class="form-group">
+              <label for="issueAddress" class="form-label">Landmark / Street Address <span class="req">*</span></label>
+              <input type="text" id="issueAddress" class="form-control" placeholder="e.g. MG Road, opposite City Park, Ward 12" required />
+              <span class="form-error" id="addrErr">Please enter the street address or nearby landmark.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">GPS Coordinates</label>
+              <div class="gps-box">
+                <div class="gps-actions">
+                  <button type="button" class="btn btn-sm btn-navy" id="captureGpsBtn">
+                    Capture My GPS Location
+                  </button>
+                  <span class="gps-status" id="gpsStatus">Click the button to attach your current GPS coordinates.</span>
+                </div>
+                <div class="form-row-2">
+                  <div>
+                    <label for="issueLat" class="form-label" style="font-size:0.78rem;">Latitude</label>
+                    <input type="number" step="any" id="issueLat" class="form-control" placeholder="e.g. 12.9716" />
+                  </div>
+                  <div>
+                    <label for="issueLng" class="form-label" style="font-size:0.78rem;">Longitude</label>
+                    <input type="number" step="any" id="issueLng" class="form-control" placeholder="e.g. 77.5946" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Priority Level -->
+            <div class="form-group">
+              <label for="issuePriority" class="form-label">Suggested Priority Level</label>
+              <select id="issuePriority" class="form-control">
+                <option value="Low">Low — Minor inconvenience</option>
+                <option value="Medium" selected>Medium — Needs scheduled attention</option>
+                <option value="High">High — Affects daily commute or hygiene</option>
+                <option value="Critical">Critical — Immediate safety hazard</option>
+              </select>
+              <span class="form-hint">Final priority can be verified and updated by municipal admins.</span>
+            </div>
+
+            <button type="submit" class="btn btn-yellow btn-lg" style="width:100%;">
+              Submit Complaint &amp; Generate ID
+            </button>
+          </form>
+        </div>
+
+        <!-- Side Helper Cards -->
+        <aside>
+          <div class="card info-card-dark">
+            <span class="ai-roadmap-badge">Phase 5 • Planned AI</span>
+            <h3>AI Auto-Detection Coming Later</h3>
+            <p style="font-size:0.86rem;color:rgba(255,255,255,0.8);">
+              In the AI integration phase, uploaded photos will be analyzed by a Python ML model to suggest category, detect duplicate reports, and score severity automatically.
+            </p>
+            <ul class="info-list">
+              <li>• Take photos in clear daylight when safe</li>
+              <li>• Include nearby road signs or landmarks</li>
+              <li>• Capture GPS at the exact problem spot</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Phase 2 Testing Note</h3>
+            <p class="text-muted" style="font-size:0.86rem;margin-bottom:0.9rem;">
+              Right now, submitted complaints are stored in your browser's <code>localStorage</code> so you can immediately see them inside the Citizen Dashboard, Track Complaint page, and Admin Complaint Management console.
+            </p>
+            <a href="track-complaint.html" class="btn btn-outline-navy btn-sm" style="width:100%;">
+              Already Have a Complaint ID?
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>&copy; 2026 CivicPulse AI • Smart City Hackathon</span>
+      <a href="index.html">Back to Home</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

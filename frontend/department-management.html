@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Management – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/departments.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dashboard-layout">
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <div class="sidebar-label">Admin Console</div>
+      <ul class="sidebar-nav">
+        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        <li><a href="complaint-management.html">Complaint Management</a></li>
+        <li><a href="department-management.html" class="active">Department Management</a></li>
+      </ul>
+
+      <div class="sidebar-label">Public Portal</div>
+      <ul class="sidebar-nav">
+        <li><a href="track-complaint.html">Track Complaint</a></li>
+        <li><a href="index.html">Home Page</a></li>
+        <li><a href="admin-login.html">Sign Out</a></li>
+      </ul>
+
+      <div class="sidebar-ai-box">
+        <strong>Database Ready</strong>
+        Departments &amp; officers will map directly to MySQL tables in Phase 3.
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle sidebar">Menu</button>
+          <div>
+            <h1>Department Management</h1>
+            <p>Organize municipal teams, head officers, and live workload</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="complaint-management.html" class="btn btn-teal btn-sm">Assign Complaints</a>
+          <div class="user-pill">
+            <span class="avatar" id="adminAvatar">AO</span>
+            <span id="adminUserName">Admin Officer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="phase-notice">
+          <span><strong>Phase 2 UI Preview:</strong> New or edited departments are saved in <code>localStorage</code> and instantly show up in Complaint Management dropdowns.</span>
+        </div>
+
+        <!-- Department KPIs -->
+        <section class="kpi-grid" aria-label="Department summary">
+          <div class="kpi-card">
+            <span class="kpi-label">Departments</span>
+            <span class="kpi-value" id="deptKpiTotal">0</span>
+            <span class="kpi-note">Active civic units</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">Head Officers</span>
+            <span class="kpi-value" id="deptKpiOfficers">0</span>
+            <span class="kpi-note">Assigned leads</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">Assigned Issues</span>
+            <span class="kpi-value" id="deptKpiAssigned">0</span>
+            <span class="kpi-note">Routed to departments</span>
+          </div>
+          <div class="kpi-card yellow">
+            <span class="kpi-label">Unassigned Issues</span>
+            <span class="kpi-value" id="deptKpiUnassigned">0</span>
+            <span class="kpi-note">Waiting to be routed</span>
+          </div>
+        </section>
+
+        <!-- Department Cards Grid -->
+        <section>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+            <h2 style="font-size:1.15rem;">Municipal Departments</h2>
+            <a href="#deptFormPanel" class="btn btn-sm btn-yellow">+ Add Department</a>
+          </div>
+          <div class="dept-grid" id="deptGrid"></div>
+        </section>
+
+        <!-- Add / Edit Department Form -->
+        <section class="panel" id="deptFormPanel">
+          <div class="panel-header">
+            <h2 id="deptFormHeading">Add New Municipal Department</h2>
+          </div>
+          <div class="panel-body">
+            <form id="deptForm">
+              <input type="hidden" id="deptEditIndex" value="" />
+              <div class="dept-form-grid">
+                <div>
+                  <label for="deptCode" class="form-label">Department Code <span class="req">*</span></label>
+                  <input type="text" id="deptCode" class="form-control" placeholder="e.g. DEPT-PK" required />
+                </div>
+                <div>
+                  <label for="deptName" class="form-label">Department Name <span class="req">*</span></label>
+                  <input type="text" id="deptName" class="form-control" placeholder="e.g. Parks & Greenery" required />
+                </div>
+                <div>
+                  <label for="deptHead" class="form-label">Head Officer Name <span class="req">*</span></label>
+                  <input type="text" id="deptHead" class="form-control" placeholder="e.g. Eng. Neha Joshi" required />
+                </div>
+                <div>
+                  <label for="deptEmail" class="form-label">Contact Email</label>
+                  <input type="email" id="deptEmail" class="form-control" placeholder="parks@civicpulse.local" />
+                </div>
+                <div>
+                  <label for="deptPhone" class="form-label">Office Phone</label>
+                  <input type="text" id="deptPhone" class="form-control" placeholder="+91 80 2201 1106" />
+                </div>
+                <div>
+                  <label for="deptScope" class="form-label">Responsibility Scope</label>
+                  <input type="text" id="deptScope" class="form-control" placeholder="Public parks, fallen trees & maintenance" />
+                </div>
+              </div>
+
+              <div class="dept-form-actions">
+                <button type="submit" class="btn btn-teal">Save Department</button>
+                <button type="button" class="btn btn-outline-navy" id="deptCancelBtn" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/departments.js"></script>
+</body>
+</html>

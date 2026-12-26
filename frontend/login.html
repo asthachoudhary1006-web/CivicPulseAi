@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – CivicPulse AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+        <a href="report.html" class="btn btn-yellow btn-sm">Report Issue</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Demo Login Section -->
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-grid">
+        <aside class="auth-intro">
+          <div class="page-eyebrow">
+            <span class="dot"></span>
+            Unified Smart City Portal
+          </div>
+          <h1>Sign In to <span>CivicPulse AI</span></h1>
+          <p>
+            Choose your portal role below to explore either the Citizen Dashboard or the Municipal Admin command center.
+          </p>
+          <ul class="auth-points">
+            <li>
+              <span class="auth-check">✓</span>
+              <span><strong>Citizen:</strong> View personal summary stats &amp; recent issue reports</span>
+            </li>
+            <li>
+              <span class="auth-check">✓</span>
+              <span><strong>Municipal Admin:</strong> Update complaint statuses in real time</span>
+            </li>
+            <li>
+              <span class="auth-check">✓</span>
+              <span>Changes sync instantly across all pages via <code>localStorage</code></span>
+            </li>
+          </ul>
+        </aside>
+
+        <section class="auth-card">
+          <h2>Portal Login</h2>
+          <p class="auth-sub">Select a role and enter any valid email &amp; password to continue.</p>
+
+          <form id="demoLoginForm" style="display:grid;gap:1rem;" novalidate>
+            <div class="form-group">
+              <span class="form-label">Select Role <span class="req">*</span></span>
+              <div class="role-selector" id="roleSelector">
+                <label class="role-option active" data-role="citizen">
+                  <input type="radio" name="loginRole" value="citizen" checked />
+                  <div>
+                    <strong>Citizen</strong>
+                    <small>Opens dashboard.html</small>
+                  </div>
+                </label>
+
+                <label class="role-option" data-role="admin">
+                  <input type="radio" name="loginRole" value="admin" />
+                  <div>
+                    <strong>Municipal Admin</strong>
+                    <small>Opens admin.html</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="loginEmail" class="form-label">Email Address <span class="req">*</span></label>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-control"
+                placeholder="citizen@civicpulse.local"
+                required
+              />
+              <span class="form-error" id="emailErr">Please enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword" class="form-label">Password <span class="req">*</span></label>
+              <div class="pwd-wrap">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-control"
+                  placeholder="Enter password (min. 4 characters)"
+                  required
+                />
+                <button type="button" id="togglePwdBtn" class="pwd-toggle">Show</button>
+              </div>
+              <span class="form-error" id="pwdErr">Password must be at least 4 characters.</span>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-teal btn-lg btn-block">
+              Sign In as Citizen
+            </button>
+          </form>
+
+          <div class="demo-note" style="margin-top:1.15rem;">
+            <strong>Demo Login Notice:</strong> No real authentication or MySQL database is connected in Phase 2. Selecting <strong>Citizen</strong> redirects to <code>dashboard.html</code>; selecting <strong>Municipal Admin</strong> redirects to <code>admin.html</code>.
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </span>
+            <span>CivicPulse <span class="brand-badge">AI</span></span>
+          </a>
+          <p style="font-size:0.88rem;max-width:340px;">
+            Intelligent Civic Issue Management System connecting citizens and municipal departments.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Issue</a></li>
+            <li><a href="issues.html">Public Issues Feed</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="dashboard.html">Citizen Dashboard</a></li>
+            <li><a href="admin.html">Municipal Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-year">2026</span> CivicPulse AI. Smart City Hackathon Build.</span>
+        <span>Phase 2: Interactive Frontend</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("demoLoginForm");
+      const roleOptions = document.querySelectorAll(".role-option");
+      const emailInput = document.getElementById("loginEmail");
+      const pwdInput = document.getElementById("loginPassword");
+      const togglePwdBtn = document.getElementById("togglePwdBtn");
+      const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+      function getSelectedRole() {
+        const checked = document.querySelector('input[name="loginRole"]:checked');
+        return checked ? checked.value : "citizen";
+      }
+
+      roleOptions.forEach((opt) => {
+        opt.addEventListener("click", () => {
+          roleOptions.forEach((o) => o.classList.remove("active"));
+          opt.classList.add("active");
+          const role = opt.getAttribute("data-role");
+          if (role === "admin") {
+            emailInput.placeholder = "admin@civicpulse.local";
+            loginSubmitBtn.textContent = "Sign In as Municipal Admin";
+            loginSubmitBtn.className = "btn btn-navy btn-lg btn-block";
+          } else {
+            emailInput.placeholder = "citizen@civicpulse.local";
+            loginSubmitBtn.textContent = "Sign In as Citizen";
+            loginSubmitBtn.className = "btn btn-teal btn-lg btn-block";
+          }
+        });
+      });
+
+      togglePwdBtn.addEventListener("click", () => {
+        const isPwd = pwdInput.type === "password";
+        pwdInput.type = isPwd ? "text" : "password";
+        togglePwdBtn.textContent = isPwd ? "Hide" : "Show";
+      });
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const password = pwdInput.value.trim();
+        const role = getSelectedRole();
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const pwdValid = password.length >= 4;
+
+        document.getElementById("emailErr").classList.toggle("show", !emailValid);
+        emailInput.classList.toggle("invalid", !emailValid);
+
+        document.getElementById("pwdErr").classList.toggle("show", !pwdValid);
+        pwdInput.classList.toggle("invalid", !pwdValid);
+
+        if (!emailValid || !pwdValid) {
+          showToast("Please enter a valid email and password.");
+          return;
+        }
+
+        const apiRes = await loginViaApi(email, password, role);
+        if (apiRes.online) {
+          if (!apiRes.ok) {
+            showToast(apiRes.data.error || "Invalid login credentials.");
+            return;
+          }
+          saveDemoSession({
+            id: apiRes.data.user.id,
+            email: apiRes.data.user.email,
+            role: apiRes.data.user.role,
+            loggedInAt: new Date().toISOString()
+          });
+        } else {
+          saveDemoSession({
+            email,
+            role,
+            loggedInAt: new Date().toISOString()
+          });
+        }
+
+        window.location.href = role === "admin" ? "admin.html" : "dashboard.html";
+      });
+    });
+  </script>
+</body>
+</html>

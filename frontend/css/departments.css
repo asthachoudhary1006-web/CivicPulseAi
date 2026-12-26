@@ -1,0 +1,205 @@
+/* ==========================================================================
+   CivicPulse AI - Admin Overview & Department Management Styles
+   ========================================================================== */
+
+/* Admin Overview Two-Column Insights Row */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+}
+
+.panel-body {
+  padding: 1.35rem 1.4rem;
+}
+
+/* Category Distribution Progress Bars */
+.category-bars {
+  display: grid;
+  gap: 1rem;
+}
+
+.bar-row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 0.35rem;
+}
+
+.bar-row-top span:last-child {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-page);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--teal-600), var(--teal-400));
+  transition: width 0.35s ease;
+}
+
+.bar-fill.navy {
+  background: linear-gradient(90deg, var(--navy-900), var(--navy-700));
+}
+
+.bar-fill.yellow {
+  background: linear-gradient(90deg, var(--yellow-500), var(--yellow-300));
+}
+
+/* Quick Admin Action Tiles */
+.quick-actions-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.quick-action-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: #F8FAFC;
+  transition: var(--transition);
+}
+
+.quick-action-tile:hover {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+  transform: translateX(3px);
+}
+
+.quick-action-tile strong {
+  display: block;
+  color: var(--navy-900);
+  font-size: 0.94rem;
+}
+
+.quick-action-tile span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Department Management Cards */
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+}
+
+.dept-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--teal-500);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: var(--transition);
+}
+
+.dept-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.dept-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.dept-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.2rem;
+}
+
+.dept-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-page);
+  color: var(--navy-900);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+}
+
+.dept-meta {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.83rem;
+  color: var(--text-body);
+}
+
+.dept-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  background: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+  text-align: center;
+}
+
+.dept-stats strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+
+.dept-stats small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.dept-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+}
+
+/* Add / Edit Department Form Grid */
+.dept-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.dept-form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1100px) {
+  .dept-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .dept-grid,
+  .dept-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

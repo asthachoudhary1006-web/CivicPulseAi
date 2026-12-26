@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Dashboard – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <div class="sidebar-label">Citizen Portal</div>
+      <ul class="sidebar-nav">
+        <li><a href="citizen-dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="report-issue.html">Report an Issue</a></li>
+        <li><a href="track-complaint.html">Track Complaint</a></li>
+      </ul>
+
+      <div class="sidebar-label">Switch View</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html">Home Page</a></li>
+        <li><a href="admin-login.html">Admin Login</a></li>
+        <li><a href="login.html">Sign Out</a></li>
+      </ul>
+
+      <div class="sidebar-ai-box">
+        <strong>AI Auto-Detection (Phase 5)</strong>
+        Image classification &amp; duplicate detection are planned for a later phase and are not active yet.
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle sidebar">Menu</button>
+          <div>
+            <h1>Citizen Dashboard</h1>
+            <p>View, search, and track reported civic issues</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="report-issue.html" class="btn btn-yellow btn-sm">+ Report Issue</a>
+          <div class="user-pill">
+            <span class="avatar" id="citizenAvatar">AS</span>
+            <span id="citizenUserName">Aarav Sharma</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="phase-notice">
+          <span><strong>Phase 2 UI Preview:</strong> Displaying browser-stored sample complaints. Live MySQL data connects in Phase 3 &amp; 4.</span>
+          <a href="report-issue.html" class="auth-link" style="color:#854D0E;">Submit a test complaint →</a>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <section class="kpi-grid" aria-label="Complaint summary">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Complaints</span>
+            <span class="kpi-value" id="kpiTotal">0</span>
+            <span class="kpi-note">All recorded reports</span>
+          </div>
+          <div class="kpi-card yellow">
+            <span class="kpi-label">Pending / Assigned</span>
+            <span class="kpi-value" id="kpiPending">0</span>
+            <span class="kpi-note">Awaiting field action</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">In Progress</span>
+            <span class="kpi-value" id="kpiProgress">0</span>
+            <span class="kpi-note">Team working on site</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">Resolved</span>
+            <span class="kpi-value" id="kpiResolved">0</span>
+            <span class="kpi-note">Verified &amp; closed</span>
+          </div>
+        </section>
+
+        <!-- Complaints Table Panel -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>My Complaints &amp; Civic Reports</h2>
+            <a href="track-complaint.html" class="btn btn-sm btn-outline-navy">Track by ID</a>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="citizenSearch" class="filter-input" placeholder="Search by ID, title, or location..." />
+            <select id="citizenCategory" class="filter-select" aria-label="Filter by category">
+              <option value="All">All Categories</option>
+              <option value="Pothole">Pothole</option>
+              <option value="Garbage">Garbage</option>
+              <option value="Water Leakage">Water Leakage</option>
+              <option value="Streetlight">Streetlight</option>
+              <option value="Drainage">Drainage</option>
+            </select>
+            <select id="citizenStatus" class="filter-select" aria-label="Filter by status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Issue &amp; Location</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Department</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="citizenTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/citizen.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Dashboard – CivicPulse AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+        <a href="report.html" class="btn btn-yellow btn-sm">Report Issue</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="page-eyebrow">
+          <span class="dot"></span>
+          Citizen Portal
+        </div>
+        <h1>Citizen <span>Dashboard</span></h1>
+        <p id="welcomeSubtitle">
+          Track your reported neighborhood issues and monitor live municipal resolution progress.
+        </p>
+      </div>
+      <div class="banner-actions">
+        <a href="issues.html" class="btn btn-outline-light btn-sm">Track Public Feed</a>
+        <a href="report.html" class="btn btn-yellow btn-sm">+ Report New Issue</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard -->
+  <main class="page-section">
+    <div class="container">
+      <!-- Summary Stat Cards -->
+      <div class="stats-grid-dash">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Reports</div>
+            <div class="stat-value" id="dashTotal">0</div>
+            <div class="stat-sub" id="dashSubmittedSub">0 awaiting review</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+        </div>
+
+        <div class="stat-card accent-teal">
+          <div>
+            <div class="stat-label">In Progress</div>
+            <div class="stat-value" id="dashProgress">0</div>
+            <div class="stat-sub">Active department work</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </div>
+
+        <div class="stat-card accent-green">
+          <div>
+            <div class="stat-label">Resolved</div>
+            <div class="stat-value" id="dashResolved">0</div>
+            <div class="stat-sub">Completed civic fixes</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Complaints Card -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Recent Complaints</h2>
+            <p>Live list synced from browser <code>MySql database</code>. Status updates from the Admin Portal appear here immediately.</p>
+          </div>
+          <a href="report.html" class="btn btn-teal btn-sm">+ Report Issue</a>
+        </div>
+
+        <div class="recent-list" id="recentComplaintsList"></div>
+
+        <div class="demo-note" style="margin-top:1.25rem;">
+          <strong>Demo Mode:</strong> Data is stored locally in your browser (<code>localStorage</code>) for Phase 2 demonstration.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </span>
+            <span>CivicPulse <span class="brand-badge">AI</span></span>
+          </a>
+          <p style="font-size:0.88rem;max-width:340px;">
+            Intelligent Civic Issue Management System connecting citizens and municipal departments.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Issue</a></li>
+            <li><a href="issues.html">Public Issues Feed</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="dashboard.html">Citizen Dashboard</a></li>
+            <li><a href="admin.html">Municipal Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-year">2026</span> CivicPulse AI. Smart City Hackathon Build.</span>
+        <span>Phase 2: Interactive Frontend</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const session = getDemoSession();
+      const welcomeSubtitle = document.getElementById("welcomeSubtitle");
+      if (session && session.email) {
+        welcomeSubtitle.textContent = `Signed in as ${session.email} — track your reported neighborhood issues and live resolution progress.`;
+      }
+
+      function renderDashboard() {
+        const issues = getIssues();
+        const submittedCount = issues.filter((i) => i.status === "Submitted").length;
+        const progressCount = issues.filter((i) => i.status === "In Progress").length;
+        const resolvedCount = issues.filter((i) => i.status === "Resolved").length;
+
+        document.getElementById("dashTotal").textContent = issues.length;
+        document.getElementById("dashSubmittedSub").textContent = `${submittedCount} submitted`;
+        document.getElementById("dashProgress").textContent = progressCount;
+        document.getElementById("dashResolved").textContent = resolvedCount;
+
+        const listEl = document.getElementById("recentComplaintsList");
+        if (issues.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <strong>No complaints reported yet</strong>
+              Click "Report Issue" to submit your first civic issue.
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = issues
+          .map((item) => `
+            <article class="recent-item">
+              <div class="recent-main">
+                <span class="tracking-id">${escapeHtml(item.id)}</span>
+                <h3>${escapeHtml(item.title)}</h3>
+                <div class="recent-meta">
+                  <span>Category: <strong>${escapeHtml(item.category)}</strong></span>
+                  <span>Location: ${escapeHtml(item.location)}</span>
+                  <span>Date: ${formatDate(item.date)}</span>
+                </div>
+              </div>
+              <div class="recent-side">
+                ${renderPriorityBadge(item.priority)}
+                ${renderStatusBadge(item.status)}
+                <button type="button" class="btn btn-outline-navy btn-sm js-view-btn" data-id="${escapeHtml(item.id)}">
+                  Details
+                </button>
+              </div>
+            </article>
+          `)
+          .join("");
+
+        listEl.querySelectorAll(".js-view-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openIssueModal(btn.getAttribute("data-id"));
+          });
+        });
+      }
+
+      renderDashboard();
+      syncIssuesFromApi().then((sync) => {
+        if (sync.online) {
+          renderDashboard();
+        } else {
+          showToast("Backend not running — showing local demo data.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

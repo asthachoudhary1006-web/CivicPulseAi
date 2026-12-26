@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CivicPulse AI – Intelligent Civic Issue Management System</title>
+
+  <!-- Google Font: Plus Jakarta Sans (with clean system font fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Separate CSS Files -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <!-- Brand Logo -->
+      <a href="#home" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="index.html#roadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+        <a href="report.html" class="btn btn-yellow btn-sm">Report Issue</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO SECTION ===================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-animate">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            Smart City Civic Platform • Hackathon Build
+          </div>
+          <h1>
+            Report Civic Issues. Build a <span>Smarter City</span> Together.
+          </h1>
+          <p class="hero-subtitle">
+            CivicPulse AI connects citizens and municipal departments on one clean platform—helping report potholes, garbage, water leaks, streetlight outages, and drainage blockages with photo evidence and GPS location.
+          </p>
+          <div class="hero-actions">
+            <a href="report.html" class="btn btn-yellow btn-lg">
+              Report an Issue
+            </a>
+            <a href="#about" class="btn btn-outline-light btn-lg">
+              Explore How It Works
+            </a>
+          </div>
+          <div class="hero-trust">
+            <span>✓ Photo + GPS Reporting</span>
+            <span>✓ Unique Complaint Tracking ID</span>
+            <span>✓ Transparent Department Routing</span>
+          </div>
+        </div>
+
+        <!-- Illustrative UI Preview Card -->
+        <div class="pulse-preview hero-animate-delay" aria-label="Sample complaint feed preview">
+          <div class="pulse-header">
+            <span class="pulse-title">City Complaint Feed</span>
+            <span class="live-pill">UI PREVIEW</span>
+          </div>
+
+          <div class="pulse-item">
+            <div>
+              <strong>Deep Pothole – MG Road</strong>
+              <small>ID: CP-2026-1001 • Roads &amp; Infrastructure</small>
+            </div>
+            <span class="badge badge-critical">Critical</span>
+          </div>
+
+          <div class="pulse-item">
+            <div>
+              <strong>Water Pipeline Leak – Ward 5</strong>
+              <small>ID: CP-2026-1003 • Water Supply</small>
+            </div>
+            <span class="badge badge-high">High</span>
+          </div>
+
+          <div class="pulse-item">
+            <div>
+              <strong>Streetlight Outage – Lane 3</strong>
+              <small>ID: CP-2026-1004 • Electrical &amp; Lighting</small>
+            </div>
+            <span class="badge status-resolved">Resolved</span>
+          </div>
+
+          <p class="pulse-footer-note">
+            Live cicic complaints powered ny MySql
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUICK HIGHLIGHTS STRIP ===================== -->
+    <section class="stats-strip" aria-label="Platform highlights">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat-item">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Civic Issue Categories</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value accent-teal">4</div>
+            <div class="stat-label">Priority Severity Levels</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value accent-yellow">6</div>
+            <div class="stat-label">Relational MySQL Tables Planned</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Citizen Issue Tracking Flow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT CIVICPULSE AI ===================== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <span class="section-tag">About CivicPulse AI</span>
+          <h2>Bridging the Gap Between Citizens and Municipal Authorities</h2>
+          <p>
+            Everyday urban problems—damaged roads, overflowing waste bins, broken streetlights, leaking water pipes, and clogged drains—often go unresolved because reporting is slow, unclear, or scattered across disconnected channels.
+          </p>
+          <p>
+            <strong>CivicPulse AI</strong> is designed as a simple, modern Smart City management platform. Citizens submit structured complaints with images and GPS coordinates, receive a unique tracking ID, and follow real-time status updates while city admins assign departments and prioritize urgent issues.
+          </p>
+          <ul class="about-checklist">
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Clean, mobile-friendly experience built with pure HTML, CSS, and JavaScript</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Powered by Python Flask &amp; MySQL (<code>civicpulse_db</code>) in upcoming phases</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Modular architecture ready for future AI image classification and priority scoring</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="about-visual reveal" aria-label="Project architecture summary">
+          <h3>Planned Platform Architecture</h3>
+          <div class="about-stat-cards">
+            <div class="mini-card">
+              <strong>Frontend</strong>
+              <span>HTML5, CSS3 &amp; Vanilla JavaScript</span>
+            </div>
+            <div class="mini-card">
+              <strong>Backend</strong>
+              <span>Python Flask REST &amp; Auth Routes</span>
+            </div>
+            <div class="mini-card">
+              <strong>Database</strong>
+              <span>MySQL + Workbench (civicpulse_db)</span>
+            </div>
+            <div class="mini-card">
+              <strong>AI Phase</strong>
+              <span>Python ML Issue Classification (Planned)</span>
+            </div>
+          </div>
+          <div class="transparency-note">
+            <strong>Status (Phase 1):</strong> Only the project structure and home page frontend are active right now. Backend, MySQL, and AI modules will be built step by step.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURES SECTION ===================== -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Core Features</span>
+          <h2>Everything Needed for Smart Civic Issue Management</h2>
+          <p>
+            Built thoughtfully so both citizens and municipal officers can report, prioritize, and track problems without confusion.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </div>
+            <h3>Photo &amp; GPS Issue Reporting</h3>
+            <p>Citizens attach clear photographs, add descriptions, and capture exact GPS coordinates to pinpoint every civic problem.</p>
+            <span class="feature-tag">Frontend Phase 2</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon navy">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3>Unique Complaint Tracking</h3>
+            <p>Every report receives a unique complaint ID so citizens can monitor status from Submitted to Assigned, In Progress, and Resolved.</p>
+            <span class="feature-tag">Frontend Phase 2</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </div>
+            <h3>Citizen &amp; Admin Dashboards</h3>
+            <p>Dedicated dashboards help citizens review their reports and enable admins to filter, manage, and resolve incoming complaints.</p>
+            <span class="feature-tag">Frontend Phase 2</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </div>
+            <h3>Department Management</h3>
+            <p>Route each complaint to the responsible municipal department and officer with full status history stored in MySQL.</p>
+            <span class="feature-tag">Database + Flask Phase</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon navy">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <h3>Priority Levels</h3>
+            <p>Classify issues into Critical, High, Medium, and Low severity levels so life-safety and high-impact problems get fixed first.</p>
+            <span class="feature-tag">Core Workflow</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon yellow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <line x1="9" y1="1" x2="9" y2="4" />
+                <line x1="15" y1="1" x2="15" y2="4" />
+                <line x1="9" y1="20" x2="9" y2="23" />
+                <line x1="15" y1="20" x2="15" y2="23" />
+              </svg>
+            </div>
+            <h3>AI Issue Intelligence</h3>
+            <p>Planned Python ML modules for image classification, duplicate detection, severity scoring, and automatic department routing.</p>
+            <span class="feature-tag planned">Planned • Not Active Yet</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ISSUE CATEGORIES ===================== -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Civic Categories</span>
+          <h2>Problems Citizens Can Report</h2>
+          <p>Structured categories make reporting faster and ensure every complaint reaches the right municipal team.</p>
+        </div>
+
+        <div class="categories-grid reveal">
+          <div class="category-card">
+            <div class="cat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19l4-14h8l4 14" />
+                <line x1="12" y1="9" x2="12" y2="11" />
+                <line x1="12" y1="15" x2="12" y2="17" />
+              </svg>
+            </div>
+            <h3>Potholes</h3>
+            <p>Damaged roads, deep craters, and unsafe surface cracks.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="cat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                <path d="M10 11v6M14 11v6" />
+              </svg>
+            </div>
+            <h3>Garbage</h3>
+            <p>Overflowing bins, uncollected waste, and illegal dumping.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="cat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </div>
+            <h3>Water Leakage</h3>
+            <p>Broken supply lines, leaking valves, and wasted drinking water.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="cat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6" />
+                <path d="M10 22h4" />
+                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+              </svg>
+            </div>
+            <h3>Streetlight</h3>
+            <p>Flickering poles, dark intersections, and faulty lamps.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="cat-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+                <path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0" />
+                <path d="M5 6h14" />
+              </svg>
+            </div>
+            <h3>Drainage</h3>
+            <p>Clogged storm drains, sewage overflow, and waterlogging.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BUILD ROADMAP ===================== -->
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Step-by-Step Build Plan</span>
+          <h2>How We Are Building CivicPulse AI</h2>
+          <p>Each phase is tested cleanly before moving to the next, keeping every file easy to understand.</p>
+        </div>
+
+        <div class="roadmap-grid reveal">
+          <div class="roadmap-step active">
+            <div class="roadmap-phase">Phase 1 • Current</div>
+            <h3>Structure &amp; Home</h3>
+            <p>Folder layout, Smart City theme, and responsive landing page.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="roadmap-phase">Phase 2 • Next</div>
+            <h3>Core Frontend Pages</h3>
+            <p>Login, Register, Report Issue, Track ID, Citizen, Admin &amp; Departments.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="roadmap-phase">Phase 3</div>
+            <h3>MySQL Database</h3>
+            <p><code>database.sql</code> with 6 related tables in MySQL Workbench.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="roadmap-phase">Phase 4</div>
+            <h3>Flask Backend</h3>
+            <p>Auth, image uploads, GPS saving, complaint IDs &amp; admin APIs.</p>
+          </div>
+          <div class="roadmap-step">
+            <div class="roadmap-phase">Phase 5</div>
+            <h3>AI Integration</h3>
+            <p>Image classification, duplicate check, priority &amp; auto-routing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </span>
+            <span>CivicPulse <span class="brand-badge">AI</span></span>
+          </a>
+          <p style="font-size:0.88rem;max-width:340px;">
+            Intelligent Civic Issue Management System built step by step for a college hackathon using HTML, CSS, JavaScript, Python Flask, and MySQL.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About CivicPulse AI</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#categories">Issue Categories</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Planned Tech Stack</h4>
+          <ul>
+            <li>HTML5, CSS3 &amp; JavaScript</li>
+            <li>Python Flask Backend</li>
+            <li>MySQL &amp; MySQL Workbench</li>
+            <li>Python AI/ML (Phase 5)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear">2026</span> CivicPulse AI. Built for Smart City Hackathon.</span>
+        <span>Phase 1: Frontend Home Page</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Separate JavaScript Files -->
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

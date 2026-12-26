@@ -1,0 +1,463 @@
+/* ==========================================================================
+   CivicPulse AI - Forms, Issue Reporting & Complaint Tracking Styles
+   ========================================================================== */
+
+.page-header-band {
+  background:
+    radial-gradient(circle at 90% 25%, rgba(14, 165, 164, 0.28), transparent 45%),
+    linear-gradient(135deg, var(--navy-950), var(--navy-900) 65%, var(--navy-800));
+  color: var(--white);
+  padding: 2.75rem 0;
+}
+
+.page-header-band h1 {
+  color: var(--white);
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  margin-bottom: 0.45rem;
+}
+
+.page-header-band p {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 640px;
+}
+
+.form-section {
+  padding: 2.5rem 0 4rem;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card + .card {
+  margin-top: 1.25rem;
+}
+
+.card h2,
+.card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.card-subtitle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 1.4rem;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-bottom: 0.45rem;
+}
+
+.form-label span.req {
+  color: var(--critical-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--text-main);
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.16);
+}
+
+textarea.form-control {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.form-error {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--critical-text);
+  margin-top: 0.3rem;
+  font-weight: 500;
+}
+
+.form-error.show {
+  display: block;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Category Visual Radio Pills */
+.category-picker {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.65rem;
+}
+
+.category-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.category-option label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.4rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.category-option label:hover {
+  border-color: var(--teal-400);
+  background: var(--teal-50);
+}
+
+.category-option input:checked + label {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+  color: var(--teal-700);
+  box-shadow: 0 0 0 2px rgba(14, 165, 164, 0.18);
+}
+
+/* Upload Dropzone */
+.upload-box {
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+  background: #F8FAFC;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.upload-box:hover {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+}
+
+.upload-box input[type="file"] {
+  display: none;
+}
+
+.upload-preview {
+  display: none;
+  margin-top: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  background: var(--white);
+  align-items: center;
+  gap: 1rem;
+}
+
+.upload-preview.show {
+  display: flex;
+}
+
+.upload-preview img {
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.upload-meta {
+  flex: 1;
+  font-size: 0.84rem;
+}
+
+/* GPS Box */
+.gps-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+}
+
+.gps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.gps-status {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.gps-status.ok {
+  color: var(--teal-700);
+  font-weight: 600;
+}
+
+.gps-status.err {
+  color: var(--critical-text);
+  font-weight: 600;
+}
+
+/* Side Info Card */
+.info-card-dark {
+  background: linear-gradient(155deg, var(--navy-900), var(--navy-800));
+  color: rgba(255, 255, 255, 0.86);
+  border: none;
+}
+
+.info-card-dark h3 {
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+
+.info-list {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  margin-top: 0.85rem;
+}
+
+.ai-roadmap-badge {
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.18);
+  color: var(--yellow-300);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.65rem;
+}
+
+/* Confirmation Modal / Banner */
+.success-panel {
+  display: none;
+  background: var(--teal-50);
+  border: 2px solid var(--teal-500);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.success-panel.show {
+  display: block;
+}
+
+.success-panel h2 {
+  color: var(--teal-700);
+  margin-bottom: 0.45rem;
+}
+
+.generated-id {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: var(--navy-900);
+  color: var(--yellow-400);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  margin: 0.65rem 0 1rem;
+}
+
+/* Track Complaint Page */
+.track-search-card {
+  max-width: 780px;
+  margin: -2rem auto 1.75rem;
+  position: relative;
+  z-index: 10;
+}
+
+.track-search-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sample-ids {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sample-chip {
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  color: var(--navy-900);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sample-chip:hover {
+  border-color: var(--teal-500);
+  background: var(--teal-50);
+  color: var(--teal-700);
+}
+
+.track-result-wrap {
+  max-width: 920px;
+  margin: 0 auto 3.5rem;
+}
+
+.track-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 1.1rem;
+  background: #F8FAFC;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  margin: 1.25rem 0;
+}
+
+.track-meta-grid small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+/* Status Timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 1.75rem 0 0.75rem;
+  position: relative;
+}
+
+.timeline-step {
+  background: var(--bg-page);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+}
+
+.timeline-step .t-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin: 0 auto 0.55rem;
+  background: var(--border-strong);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.timeline-step strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.timeline-step small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.timeline-step.done {
+  background: var(--teal-50);
+  border-color: var(--teal-500);
+}
+
+.timeline-step.done .t-dot {
+  background: var(--teal-500);
+}
+
+.timeline-step.done strong {
+  color: var(--navy-900);
+}
+
+.timeline-step.current {
+  background: var(--yellow-100);
+  border-color: var(--yellow-500);
+}
+
+.timeline-step.current .t-dot {
+  background: var(--navy-900);
+  color: var(--yellow-400);
+}
+
+.timeline-step.current strong {
+  color: var(--navy-900);
+}
+
+@media (max-width: 960px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+  .category-picker {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .track-meta-grid,
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-2,
+  .category-picker,
+  .track-meta-grid,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+  .track-search-row {
+    flex-direction: column;
+  }
+}

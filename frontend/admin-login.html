@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="report-issue.html">Report Issue</a></li>
+          <li><a href="track-complaint.html">Track Complaint</a></li>
+          <li><a href="admin-login.html" class="active">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Citizen Login</a>
+        <a href="register.html" class="btn btn-yellow btn-sm">Register</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Split Admin Login Layout -->
+  <main class="auth-page">
+    <aside class="auth-aside">
+      <div class="hero-eyebrow" style="align-self:flex-start;">
+        <span class="dot"></span>
+        Municipal Command Center
+      </div>
+      <h1>Admin Portal for <span>City Operations</span></h1>
+      <p>
+        Authorized municipal officers and administrators can review incoming citizen complaints, set priority levels, assign departments, and manage resolution workflows.
+      </p>
+      <ul class="auth-features">
+        <li>
+          <span class="feature-dot">1</span>
+          <span>Live city-wide complaint overview &amp; category insights</span>
+        </li>
+        <li>
+          <span class="feature-dot">2</span>
+          <span>Inline department assignment &amp; priority escalation</span>
+        </li>
+        <li>
+          <span class="feature-dot">3</span>
+          <span>Dedicated department &amp; officer management console</span>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-card" style="border-top: 4px solid var(--navy-900);">
+        <span class="badge badge-medium" style="margin-bottom:0.75rem;">Restricted Staff Portal</span>
+        <h2 id="loginHeading">Admin Portal Login</h2>
+        <p class="auth-subtitle">Sign in with your municipal administrator credentials.</p>
+
+        <form id="loginForm" class="auth-form" data-default-role="admin" novalidate>
+          <div class="form-group">
+            <label for="loginEmail" class="form-label">Official Email <span class="req">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="admin@civicpulse.local" required />
+            <span class="form-error" id="loginEmailErr">Please enter a valid official email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password <span class="req">*</span></label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter admin password" required />
+              <button type="button" class="toggle-pwd" data-target="loginPassword">Show</button>
+            </div>
+            <span class="form-error" id="loginPwdErr">Password must be at least 6 characters.</span>
+          </div>
+
+          <div class="auth-meta">
+            <label class="checkbox-label">
+              <input type="checkbox" id="adminRemember" />
+              <span>Keep session active</span>
+            </label>
+            <a href="index.html" class="auth-link">Back to Home</a>
+          </div>
+
+          <button type="submit" class="btn btn-navy btn-lg" style="width:100%;">
+            Sign In to Admin Portal
+          </button>
+        </form>
+
+        <div class="demo-hint" id="loginDemoHint">
+          <strong>Phase 2 UI Preview:</strong> Enter any valid email and password (6+ chars) to open the Admin Dashboard. Real authentication connects via Flask &amp; MySQL in Phase 4.
+        </div>
+
+        <div class="auth-footer">
+          Are you a citizen? <a href="login.html" class="auth-link">Switch to Citizen Login</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

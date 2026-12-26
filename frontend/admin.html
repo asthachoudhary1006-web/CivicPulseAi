@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Municipal Admin Portal – CivicPulse AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="dashboard.html">Citizen View</a></li>
+          <li><a href="admin.html" class="active">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Switch Role</a>
+        <a href="report.html" class="btn btn-yellow btn-sm">Report Issue</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="page-eyebrow">
+          <span class="dot"></span>
+          Municipal Operations Console
+        </div>
+        <h1>Admin <span>Complaint Management</span></h1>
+        <p id="adminWelcome">
+          Update any complaint's status inline. Changes save to <code>localStorage</code> immediately and reflect on <code>issues.html</code> and <code>dashboard.html</code>.
+        </p>
+      </div>
+      <div class="banner-actions">
+        <a href="issues.html" class="btn btn-outline-light btn-sm">View Public Feed</a>
+        <button type="button" id="resetDemoBtn" class="btn btn-yellow btn-sm">Reset Demo Data</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Main -->
+  <main class="page-section">
+    <div class="container">
+      <!-- Live Stat Cards -->
+      <div class="stats-grid-dash stats-grid-4">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">Total Complaints</div>
+            <div class="stat-value" id="adminTotal">0</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+        </div>
+        <div class="stat-card accent-yellow">
+          <div>
+            <div class="stat-label">Submitted</div>
+            <div class="stat-value" id="adminSubmitted">0</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+        </div>
+        <div class="stat-card accent-teal">
+          <div>
+            <div class="stat-label">In Progress</div>
+            <div class="stat-value" id="adminProgress">0</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+          </div>
+        </div>
+        <div class="stat-card accent-green">
+          <div>
+            <div class="stat-label">Resolved</div>
+            <div class="stat-value" id="adminResolved">0</div>
+          </div>
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complaints Table Card -->
+      <div class="card">
+        <div class="table-toolbar">
+          <div class="toolbar-controls">
+            <input
+              type="search"
+              id="adminSearch"
+              class="form-control search-input"
+              placeholder="Search by Tracking ID, title, or department..."
+              aria-label="Search admin complaints"
+            />
+            <select id="adminStatusFilter" class="form-control filter-select" aria-label="Filter complaints by status">
+              <option value="All">All Statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+          <span class="form-hint" id="adminCount">Showing 0 complaints</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="issues-table">
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Issue &amp; Location</th>
+                <th>Category</th>
+                <th>Department</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="adminEmptyState" style="display:none;">
+          <strong>No complaints match your filter</strong>
+          Try resetting the search or status filter above.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </span>
+            <span>CivicPulse <span class="brand-badge">AI</span></span>
+          </a>
+          <p style="font-size:0.88rem;max-width:340px;">
+            Intelligent Civic Issue Management System connecting citizens and municipal departments.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Issue</a></li>
+            <li><a href="issues.html">Public Issues Feed</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="dashboard.html">Citizen Dashboard</a></li>
+            <li><a href="admin.html">Municipal Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-year">2026</span> CivicPulse AI. Smart City Hackathon Build.</span>
+        <span>Phase 2: Interactive Frontend</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("adminSearch");
+      const statusFilter = document.getElementById("adminStatusFilter");
+      const tableBody = document.getElementById("adminTableBody");
+      const emptyState = document.getElementById("adminEmptyState");
+      const countEl = document.getElementById("adminCount");
+      const resetDemoBtn = document.getElementById("resetDemoBtn");
+
+      function updateAdminStats(allIssues) {
+        document.getElementById("adminTotal").textContent = allIssues.length;
+        document.getElementById("adminSubmitted").textContent = allIssues.filter((i) => i.status === "Submitted").length;
+        document.getElementById("adminProgress").textContent = allIssues.filter((i) => i.status === "In Progress").length;
+        document.getElementById("adminResolved").textContent = allIssues.filter((i) => i.status === "Resolved").length;
+      }
+
+      function renderAdminTable() {
+        const allIssues = getIssues();
+        updateAdminStats(allIssues);
+
+        const q = searchInput.value.trim().toLowerCase();
+        const statusVal = statusFilter.value;
+
+        const filtered = allIssues.filter((item) => {
+          const matchesStatus = statusVal === "All" || item.status === statusVal;
+          const dept = item.department || getDepartmentForCategory(item.category);
+          const matchesQuery =
+            !q ||
+            String(item.id).toLowerCase().includes(q) ||
+            String(item.title).toLowerCase().includes(q) ||
+            String(dept).toLowerCase().includes(q);
+          return matchesStatus && matchesQuery;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${allIssues.length} complaints`;
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = "";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        tableBody.innerHTML = filtered
+          .map((item) => {
+            const dept = item.department || getDepartmentForCategory(item.category);
+            return `
+              <tr>
+                <td><span class="tracking-id">${escapeHtml(item.id)}</span></td>
+                <td class="issue-title-cell">
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <small>${escapeHtml(item.location)} • ${formatDate(item.date)}</small>
+                </td>
+                <td><span class="cat-chip">${escapeHtml(item.category)}</span></td>
+                <td>${escapeHtml(dept)}</td>
+                <td>${renderStatusBadge(item.status)}</td>
+                <td>
+                  <select class="status-select js-status-select" data-id="${escapeHtml(item.id)}" aria-label="Update status for ${escapeHtml(item.id)}">
+                    <option value="Submitted" ${item.status === "Submitted" ? "selected" : ""}>Submitted</option>
+                    <option value="In Progress" ${item.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                    <option value="Resolved" ${item.status === "Resolved" ? "selected" : ""}>Resolved</option>
+                  </select>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-navy btn-sm js-view-btn" data-id="${escapeHtml(item.id)}">
+                    View
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tableBody.querySelectorAll(".js-status-select").forEach((selectEl) => {
+          selectEl.addEventListener("change", async (e) => {
+            const id = e.target.getAttribute("data-id");
+            const newStatus = e.target.value;
+            const issues = getIssues();
+            const target = issues.find((item) => item.id === id);
+            if (!target) return;
+
+            target.status = newStatus;
+            saveIssues(issues);
+            renderAdminTable();
+
+            const apiRes = await updateStatusInApi(id, newStatus);
+            if (apiRes.online) {
+              showToast(`${id} updated to "${newStatus}" in MySQL.`);
+            } else {
+              showToast(`${id} updated to "${newStatus}" locally (backend offline).`);
+            }
+          });
+        });
+
+        tableBody.querySelectorAll(".js-view-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openIssueModal(btn.getAttribute("data-id"));
+          });
+        });
+      }
+
+      resetDemoBtn.addEventListener("click", () => {
+        resetDemoIssues();
+        searchInput.value = "";
+        statusFilter.value = "All";
+        renderAdminTable();
+        showToast("Demo complaints reset to default 3 sample records.");
+      });
+
+      searchInput.addEventListener("input", renderAdminTable);
+      statusFilter.addEventListener("change", renderAdminTable);
+
+      renderAdminTable();
+      syncIssuesFromApi().then((sync) => {
+        if (sync.online) {
+          renderAdminTable();
+        } else {
+          showToast("Backend not running — using localStorage demo mode.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

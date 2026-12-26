@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Registration – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="report-issue.html">Report Issue</a></li>
+          <li><a href="track-complaint.html">Track Complaint</a></li>
+          <li><a href="admin-login.html">Admin Portal</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Citizen Login</a>
+        <a href="register.html" class="btn btn-yellow btn-sm">Register</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Split Registration Layout -->
+  <main class="auth-page">
+    <aside class="auth-aside">
+      <div class="hero-eyebrow" style="align-self:flex-start;">
+        <span class="dot"></span>
+        Citizen Portal
+      </div>
+      <h1>Join Your <span>Smart City</span> Community</h1>
+      <p>
+        Create your free CivicPulse AI citizen account to report civic issues in seconds, attach photos and GPS location, and track every resolution transparently.
+      </p>
+      <ul class="auth-features">
+        <li>
+          <span class="feature-dot">1</span>
+          <span>Report potholes, garbage, water leaks, streetlights, and drainage issues.</span>
+        </li>
+        <li>
+          <span class="feature-dot">2</span>
+          <span>Get a unique Complaint ID for every issue you submit.</span>
+        </li>
+        <li>
+          <span class="feature-dot">3</span>
+          <span>Monitor live department assignment and progress updates.</span>
+        </li>
+      </ul>
+    </aside>
+
+    <section class="auth-main">
+      <div class="auth-card">
+        <h2>Create Citizen Account</h2>
+        <p class="auth-subtitle">Register once to report and track neighborhood issues.</p>
+
+        <form id="registerForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="regName" class="form-label">Full Name <span class="req">*</span></label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g. Aarav Sharma" required />
+            <span class="form-error" id="regNameErr">Please enter your full name (at least 2 characters).</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regEmail" class="form-label">Email Address <span class="req">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required />
+              <span class="form-error" id="regEmailErr">Enter a valid email address.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPhone" class="form-label">Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="9876543210" required />
+              <span class="form-error" id="regPhoneErr">Enter a valid 10-digit phone number.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regWard" class="form-label">Ward / Area (Optional)</label>
+            <input type="text" id="regWard" class="form-control" placeholder="e.g. Ward 12, MG Road" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPassword" class="form-label">Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="regPassword" class="form-control" placeholder="Min. 6 characters" required />
+                <button type="button" class="toggle-pwd" data-target="regPassword">Show</button>
+              </div>
+              <span class="form-error" id="regPwdErr">Password must be at least 6 characters.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="regConfirm" class="form-label">Confirm Password <span class="req">*</span></label>
+              <div class="password-wrap">
+                <input type="password" id="regConfirm" class="form-control" placeholder="Re-enter password" required />
+                <button type="button" class="toggle-pwd" data-target="regConfirm">Show</button>
+              </div>
+              <span class="form-error" id="regConfirmErr">Passwords do not match.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-teal btn-lg" style="width:100%;">
+            Create Citizen Account
+          </button>
+        </form>
+
+        <div class="demo-hint">
+          <strong>Phase 2 UI Preview:</strong> Registration validates fields locally and opens the Citizen Dashboard. Secure MySQL storage connects in Phase 3 &amp; 4.
+        </div>
+
+        <div class="auth-footer">
+          Already have an account? <a href="login.html" class="auth-link">Citizen Login</a><br />
+          Municipal official? <a href="admin-login.html" class="auth-link">Go to Admin Login</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

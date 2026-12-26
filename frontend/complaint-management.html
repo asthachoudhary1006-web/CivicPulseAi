@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complaint Management – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dashboard-layout">
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <div class="sidebar-label">Admin Console</div>
+      <ul class="sidebar-nav">
+        <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+        <li><a href="complaint-management.html" class="active">Complaint Management</a></li>
+        <li><a href="department-management.html">Department Management</a></li>
+      </ul>
+
+      <div class="sidebar-label">Public Portal</div>
+      <ul class="sidebar-nav">
+        <li><a href="track-complaint.html">Track Complaint</a></li>
+        <li><a href="index.html">Home Page</a></li>
+        <li><a href="admin-login.html">Sign Out</a></li>
+      </ul>
+
+      <div class="sidebar-ai-box">
+        <strong>Auto-Assign Tip</strong>
+        Selecting a department for a <em>Pending</em> issue automatically changes its status to <em>Assigned</em>.
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle sidebar">Menu</button>
+          <div>
+            <h1>Complaint Management</h1>
+            <p>Assign municipal departments, adjust priority, and update status</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="department-management.html" class="btn btn-outline-navy btn-sm">Departments</a>
+          <div class="user-pill">
+            <span class="avatar" id="adminAvatar">AO</span>
+            <span id="adminUserName">Admin Officer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="phase-notice">
+          <span><strong>Interactive Preview:</strong> Changes made via dropdowns persist in <code>localStorage</code> and update Citizen Dashboard &amp; Track Complaint immediately.</span>
+        </div>
+
+        <!-- KPI Strip -->
+        <section class="kpi-grid" aria-label="Queue metrics">
+          <div class="kpi-card">
+            <span class="kpi-label">Total in Queue</span>
+            <span class="kpi-value" id="adminTotal">0</span>
+            <span class="kpi-note">All reported issues</span>
+          </div>
+          <div class="kpi-card red">
+            <span class="kpi-label">Critical</span>
+            <span class="kpi-value" id="adminCritical">0</span>
+            <span class="kpi-note">Highest urgency</span>
+          </div>
+          <div class="kpi-card yellow">
+            <span class="kpi-label">Unassigned</span>
+            <span class="kpi-value" id="adminUnassigned">0</span>
+            <span class="kpi-note">Need department routing</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">Resolved</span>
+            <span class="kpi-value" id="adminResolved">0</span>
+            <span class="kpi-note">Closed cases</span>
+          </div>
+        </section>
+
+        <!-- Full Management Table -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>All Complaints</h2>
+            <a href="report-issue.html" class="btn btn-sm btn-yellow">+ Add Test Complaint</a>
+          </div>
+
+          <div class="filter-bar">
+            <input type="text" id="adminSearch" class="filter-input" placeholder="Search by ID, title, or citizen name..." />
+            <select id="adminCategory" class="filter-select" aria-label="Filter category">
+              <option value="All">All Categories</option>
+              <option value="Pothole">Pothole</option>
+              <option value="Garbage">Garbage</option>
+              <option value="Water Leakage">Water Leakage</option>
+              <option value="Streetlight">Streetlight</option>
+              <option value="Drainage">Drainage</option>
+            </select>
+            <select id="adminPriority" class="filter-select" aria-label="Filter priority">
+              <option value="All">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select id="adminStatus" class="filter-select" aria-label="Filter status">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Issue &amp; Reporter</th>
+                  <th>Category</th>
+                  <th>Department</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

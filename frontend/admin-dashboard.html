@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/departments.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dashboard-layout">
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <div class="sidebar-label">Admin Console</div>
+      <ul class="sidebar-nav">
+        <li><a href="admin-dashboard.html" class="active">Admin Dashboard</a></li>
+        <li><a href="complaint-management.html">Complaint Management</a></li>
+        <li><a href="department-management.html">Department Management</a></li>
+      </ul>
+
+      <div class="sidebar-label">Public Portal</div>
+      <ul class="sidebar-nav">
+        <li><a href="track-complaint.html">Track Complaint</a></li>
+        <li><a href="index.html">Home Page</a></li>
+        <li><a href="admin-login.html">Sign Out</a></li>
+      </ul>
+
+      <div class="sidebar-ai-box">
+        <strong>Planned AI Triage (Phase 5)</strong>
+        Automated severity scoring &amp; routing will integrate after MySQL &amp; Flask are complete.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-btn" id="sidebarToggle" aria-label="Toggle sidebar">Menu</button>
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p>City-wide overview of civic complaints and municipal operations</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="complaint-management.html" class="btn btn-teal btn-sm">Manage Queue</a>
+          <div class="user-pill">
+            <span class="avatar" id="adminAvatar">AO</span>
+            <span id="adminUserName">Admin Officer</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="phase-notice">
+          <span><strong>Phase 2 UI Preview:</strong> Metrics are calculated live from browser <code>localStorage</code> sample data.</span>
+          <a href="department-management.html" class="auth-link" style="color:#854D0E;">Open Department Management →</a>
+        </div>
+
+        <!-- Overview KPI Cards -->
+        <section class="kpi-grid" aria-label="Admin KPIs">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Complaints</span>
+            <span class="kpi-value" id="ovTotal">0</span>
+            <span class="kpi-note">City-wide submissions</span>
+          </div>
+          <div class="kpi-card red">
+            <span class="kpi-label">Critical Priority</span>
+            <span class="kpi-value" id="ovCritical">0</span>
+            <span class="kpi-note">Immediate action needed</span>
+          </div>
+          <div class="kpi-card yellow">
+            <span class="kpi-label">Active Queue</span>
+            <span class="kpi-value" id="ovActive">0</span>
+            <span class="kpi-note">Pending, assigned or in progress</span>
+          </div>
+          <div class="kpi-card teal">
+            <span class="kpi-label">Resolved</span>
+            <span class="kpi-value" id="ovResolved">0</span>
+            <span class="kpi-note">Completed complaints</span>
+          </div>
+        </section>
+
+        <!-- Insights Row -->
+        <section class="overview-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Complaints by Category</h2>
+              <span class="badge status-assigned">Live Preview</span>
+            </div>
+            <div class="panel-body">
+              <div class="category-bars" id="categoryBars"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Quick Admin Actions</h2>
+            </div>
+            <div class="panel-body">
+              <div class="quick-actions-grid">
+                <a href="complaint-management.html" class="quick-action-tile">
+                  <div>
+                    <strong>Complaint Management</strong>
+                    <span>Filter issues, assign departments, change priority &amp; status</span>
+                  </div>
+                  <span style="font-weight:800;color:var(--teal-700);">→</span>
+                </a>
+                <a href="department-management.html" class="quick-action-tile">
+                  <div>
+                    <strong>Department Management</strong>
+                    <span>View workload, edit officers &amp; add municipal departments</span>
+                  </div>
+                  <span style="font-weight:800;color:var(--teal-700);">→</span>
+                </a>
+                <a href="track-complaint.html" class="quick-action-tile">
+                  <div>
+                    <strong>Track Complaint by ID</strong>
+                    <span>Inspect detailed status timeline &amp; GPS coordinates</span>
+                  </div>
+                  <span style="font-weight:800;color:var(--teal-700);">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Complaints Summary -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Recent Incoming Complaints</h2>
+            <a href="complaint-management.html" class="btn btn-sm btn-outline-navy">Open Full Queue</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Complaint ID</th>
+                  <th>Issue &amp; Location</th>
+                  <th>Category</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Department</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ovRecentBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin-overview.js"></script>
+</body>
+</html>

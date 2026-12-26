@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+
+# Environment variables & secrets
+.env
+
+# Uploaded complaint photos (keep folder, ignore user uploads)
+frontend/assets/uploads/*
+!frontend/assets/uploads/.gitkeep
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/

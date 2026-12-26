@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Complaint – CivicPulse AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="citizen-dashboard.html">Dashboard</a></li>
+          <li><a href="report-issue.html">Report Issue</a></li>
+          <li><a href="track-complaint.html" class="active">Track Complaint</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+        <a href="admin-login.html" class="btn btn-yellow btn-sm">Admin</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <section class="page-header-band" style="padding-bottom:3.75rem;">
+    <div class="container" style="text-align:center;">
+      <span class="hero-eyebrow"><span class="dot"></span>Transparent Status Lookup</span>
+      <h1>Track Your Complaint</h1>
+      <p style="margin:0 auto;">
+        Enter your unique Complaint ID to check department assignment, priority level, GPS details, and resolution timeline.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Floating Search Card -->
+    <section class="card track-search-card">
+      <form id="trackForm" class="track-search-row">
+        <input
+          type="text"
+          id="trackIdInput"
+          class="form-control"
+          placeholder="Enter Complaint ID (e.g. CP-2026-1001)"
+          required
+        />
+        <button type="submit" class="btn btn-teal btn-lg">Track Status</button>
+      </form>
+
+      <div class="sample-ids">
+        <span>Try sample IDs:</span>
+        <button type="button" class="sample-chip" data-id="CP-2026-1001">CP-2026-1001</button>
+        <button type="button" class="sample-chip" data-id="CP-2026-1002">CP-2026-1002</button>
+        <button type="button" class="sample-chip" data-id="CP-2026-1003">CP-2026-1003</button>
+        <button type="button" class="sample-chip" data-id="CP-2026-1004">CP-2026-1004</button>
+      </div>
+    </section>
+
+    <!-- Lookup Result Container -->
+    <section class="track-result-wrap" id="trackResult">
+      <div class="card empty-state">
+        <h3>Ready to look up a complaint</h3>
+        <p class="text-muted">Click one of the sample ID chips above or type a Complaint ID generated on the Report Issue page.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="padding-top:0;">
+      <span>&copy; 2026 CivicPulse AI • Smart City Hackathon</span>
+      <a href="report-issue.html">Report a New Issue</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>

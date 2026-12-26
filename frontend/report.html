@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report an Issue – CivicPulse AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CivicPulse AI Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h4l3-7 4 14 3-7h4" />
+          </svg>
+        </span>
+        <span>CivicPulse <span class="brand-badge">AI</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="issues.html">Issues</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline-light btn-sm">Login</a>
+        <a href="report.html" class="btn btn-yellow btn-sm">Report Issue</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div>
+        <div class="page-eyebrow">
+          <span class="dot"></span>
+          Citizen Issue Submission
+        </div>
+        <h1>Report a <span>Civic Issue</span></h1>
+        <p>
+          Submit potholes, garbage overflow, water leaks, streetlight outages, or drainage blockages with photo evidence and optional GPS coordinates.
+        </p>
+      </div>
+      <div class="banner-actions">
+        <a href="issues.html" class="btn btn-outline-light btn-sm">Track All Issues</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Form Section -->
+  <main class="page-section">
+    <div class="container report-layout">
+      <div>
+        <!-- Confirmation Box (shown after submit) -->
+        <div class="confirmation-box" id="confirmationBox" role="status" aria-live="polite">
+          <div class="confirm-icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <h2>Complaint Submitted Successfully!</h2>
+          <p class="text-muted" style="margin-top:0.35rem;">
+            Your issue has been saved to browser <code>localStorage</code> with a unique Tracking ID.
+          </p>
+
+          <div class="confirm-id-pill" id="confirmTrackingId">CP-2026-1005</div>
+
+          <p id="confirmSummary" style="font-size:0.92rem;max-width:480px;margin:0 auto;"></p>
+
+          <div class="confirm-actions">
+            <a href="issues.html" id="viewInFeedLink" class="btn btn-teal">View in Public Feed</a>
+            <a href="dashboard.html" class="btn btn-navy">Go to Dashboard</a>
+            <button type="button" id="reportAnotherBtn" class="btn btn-outline-navy">Report Another Issue</button>
+          </div>
+        </div>
+
+        <!-- Complaint Form Card -->
+        <div class="card" id="reportFormCard">
+          <div class="card-header">
+            <div>
+              <h2>Issue Details</h2>
+              <p>Fields marked with <span class="req">*</span> are required.</p>
+            </div>
+            <span class="badge status-submitted">Auto-generates CP-2026-XXXX</span>
+          </div>
+
+          <form id="reportForm" class="form-grid" novalidate>
+            <div class="form-group full">
+              <label for="issueTitle" class="form-label">Issue Title <span class="req">*</span></label>
+              <input
+                type="text"
+                id="issueTitle"
+                class="form-control"
+                placeholder="e.g. Deep pothole near City Market junction"
+                required
+              />
+              <span class="form-error" id="titleErr">Please enter a clear issue title (at least 5 characters).</span>
+            </div>
+
+            <div class="form-group">
+              <label for="issueCategory" class="form-label">Category <span class="req">*</span></label>
+              <select id="issueCategory" class="form-control" required>
+                <option value="">-- Select Category --</option>
+                <option value="Potholes">Potholes</option>
+                <option value="Garbage">Garbage</option>
+                <option value="Water Leakage">Water Leakage</option>
+                <option value="Streetlight">Streetlight</option>
+                <option value="Drainage">Drainage</option>
+              </select>
+              <span class="form-error" id="categoryErr">Please choose an issue category.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="issueLocation" class="form-label">Location / Landmark <span class="req">*</span></label>
+              <input
+                type="text"
+                id="issueLocation"
+                class="form-control"
+                placeholder="e.g. MG Road, Near Central Bus Stand"
+                required
+              />
+              <span class="form-error" id="locationErr">Please enter the location or nearest landmark.</span>
+            </div>
+
+            <div class="form-group full">
+              <label for="issueCoords" class="form-label">GPS Coordinates (Optional)</label>
+              <div class="gps-row">
+                <input
+                  type="text"
+                  id="issueCoords"
+                  class="form-control"
+                  placeholder="Click Detect GPS or enter lat, lng (e.g. 12.9716, 77.5946)"
+                />
+                <button type="button" id="detectGpsBtn" class="btn btn-outline-navy">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Use Current GPS
+                </button>
+              </div>
+              <div class="gps-status" id="gpsStatus"></div>
+            </div>
+
+            <div class="form-group full">
+              <label for="issueDescription" class="form-label">Description <span class="req">*</span></label>
+              <textarea
+                id="issueDescription"
+                class="form-control"
+                placeholder="Describe the severity, exact spot, and how it affects citizens..."
+                required
+              ></textarea>
+              <span class="form-error" id="descErr">Please provide a description (at least 10 characters).</span>
+            </div>
+
+            <div class="form-group full">
+              <label for="issuePhoto" class="form-label">Photo Upload (Optional)</label>
+              <div class="photo-drop">
+                <p style="font-size:0.88rem;color:var(--navy-900);font-weight:600;">
+                  Attach a photo of the issue for faster verification
+                </p>
+                <p class="form-hint">JPG, PNG, or WebP. Previewed locally in your browser.</p>
+                <input type="file" id="issuePhoto" accept="image/*" />
+              </div>
+
+              <div class="photo-preview-wrap" id="photoPreviewWrap">
+                <img id="photoPreviewImg" class="photo-preview-img" src="" alt="Uploaded issue preview" />
+                <div class="photo-preview-meta">
+                  <strong id="photoFileName">image.jpg</strong>
+                  <small id="photoFileSize">Ready for local preview</small>
+                </div>
+                <button type="button" id="removePhotoBtn" class="btn btn-outline-navy btn-sm">Remove</button>
+              </div>
+            </div>
+
+            <div class="form-group full" style="margin-top:0.25rem;">
+              <button type="submit" class="btn btn-teal btn-lg btn-block">
+                Submit Civic Issue
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Sidebar Info -->
+      <aside style="display:grid;gap:1.15rem;">
+        <div class="card">
+          <h3 style="font-size:1.05rem;">How Reporting Works</h3>
+          <ul class="guide-list">
+            <li>
+              <span class="guide-num">1</span>
+              <span>Fill in the issue title, category, and landmark so municipal teams know where to go.</span>
+            </li>
+            <li>
+              <span class="guide-num">2</span>
+              <span>Optionally capture GPS coordinates and attach a photo preview.</span>
+            </li>
+            <li>
+              <span class="guide-num">3</span>
+              <span>Receive a unique <strong>CP-2026-XXXX</strong> Tracking ID and follow progress in real time.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="demo-note">
+          <strong>Phase 2 Demo Mode:</strong> Complaints and photo previews are saved in your browser's <code>localStorage</code> so you can test the full workflow without MySQL or Flask yet.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:0.85rem;">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h4l3-7 4 14 3-7h4" />
+              </svg>
+            </span>
+            <span>CivicPulse <span class="brand-badge">AI</span></span>
+          </a>
+          <p style="font-size:0.88rem;max-width:340px;">
+            Intelligent Civic Issue Management System connecting citizens and municipal departments.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="report.html">Report Issue</a></li>
+            <li><a href="issues.html">Public Issues Feed</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Portals</h4>
+          <ul>
+            <li><a href="dashboard.html">Citizen Dashboard</a></li>
+            <li><a href="admin.html">Municipal Admin Portal</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span class="js-year">2026</span> CivicPulse AI. Smart City Hackathon Build.</span>
+        <span>Phase 2: Interactive Frontend</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("reportForm");
+      const formCard = document.getElementById("reportFormCard");
+      const confirmationBox = document.getElementById("confirmationBox");
+      const confirmTrackingId = document.getElementById("confirmTrackingId");
+      const confirmSummary = document.getElementById("confirmSummary");
+      const viewInFeedLink = document.getElementById("viewInFeedLink");
+      const reportAnotherBtn = document.getElementById("reportAnotherBtn");
+
+      const titleInput = document.getElementById("issueTitle");
+      const categorySelect = document.getElementById("issueCategory");
+      const locationInput = document.getElementById("issueLocation");
+      const coordsInput = document.getElementById("issueCoords");
+      const descInput = document.getElementById("issueDescription");
+      const photoInput = document.getElementById("issuePhoto");
+
+      const detectGpsBtn = document.getElementById("detectGpsBtn");
+      const gpsStatus = document.getElementById("gpsStatus");
+
+      const photoPreviewWrap = document.getElementById("photoPreviewWrap");
+      const photoPreviewImg = document.getElementById("photoPreviewImg");
+      const photoFileName = document.getElementById("photoFileName");
+      const photoFileSize = document.getElementById("photoFileSize");
+      const removePhotoBtn = document.getElementById("removePhotoBtn");
+
+      let uploadedPhotoData = "";
+
+      function setFieldError(inputEl, errId, show) {
+        const errEl = document.getElementById(errId);
+        if (show) {
+          inputEl.classList.add("invalid");
+          if (errEl) errEl.classList.add("show");
+        } else {
+          inputEl.classList.remove("invalid");
+          if (errEl) errEl.classList.remove("show");
+        }
+      }
+
+      // Optional GPS Geolocation
+      detectGpsBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          gpsStatus.textContent = "Geolocation is not supported by your browser. You can enter coordinates manually.";
+          gpsStatus.classList.add("error");
+          return;
+        }
+
+        gpsStatus.classList.remove("error");
+        gpsStatus.textContent = "Detecting your current location...";
+        detectGpsBtn.disabled = true;
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lng = pos.coords.longitude.toFixed(5);
+            coordsInput.value = `${lat}, ${lng}`;
+            gpsStatus.textContent = `GPS locked: ${lat}, ${lng}`;
+            detectGpsBtn.disabled = false;
+            showToast("GPS coordinates captured!");
+          },
+          (err) => {
+            gpsStatus.classList.add("error");
+            gpsStatus.textContent =
+              err.code === 1
+                ? "Location permission denied. You can still submit using Landmark."
+                : "Unable to detect GPS right now. You can continue without GPS.";
+            detectGpsBtn.disabled = false;
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
+      });
+
+      // Photo Upload + Preview (compressed/resized cleanly for localStorage safety)
+      photoInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          showToast("Please select a valid image file.");
+          photoInput.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const rawUrl = ev.target.result;
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 640;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const scale = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            uploadedPhotoData = canvas.toDataURL("image/jpeg", 0.78);
+
+            photoPreviewImg.src = uploadedPhotoData;
+            photoFileName.textContent = file.name;
+            photoFileSize.textContent = `${Math.round(file.size / 1024)} KB • Preview ready`;
+            photoPreviewWrap.classList.add("show");
+          };
+          img.src = rawUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      removePhotoBtn.addEventListener("click", () => {
+        uploadedPhotoData = "";
+        photoInput.value = "";
+        photoPreviewImg.src = "";
+        photoPreviewWrap.classList.remove("show");
+      });
+
+      // Submit Form (Flask + MySQL + AI when online; localStorage fallback when offline)
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const title = titleInput.value.trim();
+        const category = categorySelect.value.trim();
+        const location = locationInput.value.trim();
+        const coordinates = coordsInput.value.trim();
+        const description = descInput.value.trim();
+
+        const validTitle = title.length >= 5;
+        const validCategory = category !== "";
+        const validLocation = location.length >= 3;
+        const validDesc = description.length >= 10;
+
+        setFieldError(titleInput, "titleErr", !validTitle);
+        setFieldError(categorySelect, "categoryErr", !validCategory);
+        setFieldError(locationInput, "locationErr", !validLocation);
+        setFieldError(descInput, "descErr", !validDesc);
+
+        if (!validTitle || !validCategory || !validLocation || !validDesc) {
+          showToast("Please complete all required fields.");
+          return;
+        }
+
+        const session = getDemoSession();
+        const apiResult = await submitComplaintToApi({
+          title,
+          category,
+          location,
+          coordinates,
+          description,
+          photo: uploadedPhotoData,
+          user_id: session && session.id ? session.id : null
+        });
+
+        let trackingId = "";
+        let extraNote = "Saved locally in browser storage (start Flask backend to persist in MySQL).";
+
+        if (apiResult.online && apiResult.complaint) {
+          trackingId = apiResult.complaint.id;
+          const ai = apiResult.aiInsights;
+          const dupNote = ai && ai.duplicate_check && ai.duplicate_check.is_duplicate
+            ? ` • Possible duplicate of ${ai.duplicate_check.matched_id}`
+            : "";
+          extraNote = `Saved to MySQL • AI Priority: ${apiResult.complaint.priority} (${apiResult.complaint.priority_score}/100)${dupNote}`;
+        } else {
+          const issues = getIssues();
+          trackingId = generateTrackingId(issues);
+          const today = new Date().toISOString().slice(0, 10);
+
+          const newIssue = {
+            id: trackingId,
+            title,
+            category,
+            location,
+            coordinates,
+            department: getDepartmentForCategory(category),
+            priority: getPriorityForCategory(category),
+            status: "Submitted",
+            description,
+            date: today,
+            photo: uploadedPhotoData
+          };
+
+          issues.unshift(newIssue);
+          try {
+            saveIssues(issues);
+          } catch (storageErr) {
+            newIssue.photo = "";
+            saveIssues(issues);
+            showToast("Saved complaint without photo (browser storage limit reached).");
+          }
+        }
+
+        confirmTrackingId.textContent = trackingId;
+        confirmSummary.innerHTML = `<strong>${escapeHtml(title)}</strong> (${escapeHtml(category)}) at ${escapeHtml(location)} has been logged with status <strong>Submitted</strong>.<br><small class="text-muted">${escapeHtml(extraNote)}</small>`;
+        viewInFeedLink.href = `issues.html?id=${encodeURIComponent(trackingId)}`;
+
+        formCard.style.display = "none";
+        confirmationBox.classList.add("show");
+        confirmationBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`Issue submitted! Tracking ID: ${trackingId}`);
+      });
+
+      reportAnotherBtn.addEventListener("click", () => {
+        form.reset();
+        uploadedPhotoData = "";
+        photoPreviewWrap.classList.remove("show");
+        gpsStatus.textContent = "";
+        gpsStatus.classList.remove("error");
+        confirmationBox.classList.remove("show");
+        formCard.style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>
