@@ -11,7 +11,7 @@ import secrets
 import sys
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from mysql.connector import Error
 
@@ -23,7 +23,8 @@ if str(PROJECT_ROOT) not in sys.path:
 from ai_model.ai_pipeline import analyze_complaint
 from backend.db import get_db_connection
 
-app = Flask(__name__)
+FRONTEND_DIR = PROJECT_ROOT / "frontend"
+app = Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="")
 CORS(app)
 
 ALLOWED_STATUSES = {"Submitted", "In Progress", "Resolved"}
@@ -451,6 +452,18 @@ def update_complaint_status(tracking_id: str):
         if conn and conn.is_connected():
             conn.close()
 
+@app.route("/")
+def serve_index():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+@app.route("/<path:filename>")
+def serve_frontend(filename):
+    if filename.startswith("api/"):
+        return jsonify({"error": "Not found"}), 404
+    target = FRONTEND_DIR / filename
+    if target.is_file():
+        return send_from_directory(FRONTEND_DIR, filename)
+    return jsonify({"error": "Not found"}), 404
 
 if __name__ == "__main__":
     port = int(os.getenv("FLASK_PORT", "5000"))
